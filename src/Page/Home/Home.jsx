@@ -9,6 +9,7 @@ import Footer from '../../Component/Footer/Footer';
 import Navbar from '../../Component/Header/Navbar';
 import Contact from '../../Component/Contact/Contact';
 import StarBackground from '../../Component/BackgroundStar/StarBackground';
+import SmoothScroll from '../../Component/Smoothscroll/SmoothScroll';
 
 
 const Home = () => {
@@ -31,6 +32,7 @@ const Home = () => {
    <Footer></Footer>
  
 </div>
+<SmoothScroll/>
     </>
     );
 };

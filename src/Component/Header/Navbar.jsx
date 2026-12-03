@@ -45,7 +45,7 @@ const Navbar = () => {
                 to={to}
                 spy={true}
                 smooth={true}
-                offset={-76}
+                offset={-15}
                 duration={700}
                 onClick={() => setOpen(false)}
                 className="nav-link relative cursor-pointer text-sm lg:text-base text-gray-300 hover:text-white transition-colors duration-300"
@@ -85,7 +85,7 @@ const Navbar = () => {
                 key={id}
                 to={to}
                 smooth={true}
-                offset={-76}
+                offset={-15}
                 duration={700}
                 onClick={() => setOpen(false)}
                 className="text-gray-300 hover:text-purple-400 cursor-pointer transition-colors duration-300"
