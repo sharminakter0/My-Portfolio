@@ -38,9 +38,9 @@ const Projects = () => {
       title: "Food Bridge",
       image: img2,
       description: " Food Bridge is a platform that links surplus food suppliers with charities and communities, helping reduce waste and feed those in need. ",
-      technologies: ["React", "Firebase", "Tailwind CSS"],
+      technologies: ["React", "Firebase", "Tailwind CSS","MongoDB","Express"],
       liveLink: "https://ass12-foodbridge.web.app/",
-      githubLink: "",
+      githubLink: "https://github.com/sharminakter0/Food-Bridge-A12-client",
       challenges: [
         "Real-time sync across multiple devices",
         "Implementing granular permissions",
@@ -171,12 +171,12 @@ const Projects = () => {
 
         {/* Project Details Modal */}
         {selectedProject && (
-          <div className="fixed inset-0 bg-black/80 z-50 flex items-center justify-center p-4">
+          <div className="fixed inset-0 bg-black/80 z-40 flex items-center justify-center p-4">
             <motion.div 
               initial={{ opacity: 0, scale: 0.9 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.9 }}
-              className="bg-gray-800 rounded-xl max-w-4xl w-full max-h-[90vh] overflow-y-auto border border-gray-700"
+              className="bg-[#1d0427] rounded-xl max-w-4xl w-full max-h-[90vh] overflow-y-auto border border-[#3e0754]"
             >
               <div className="relative h-64 md:h-80 overflow-hidden">
                 <img 

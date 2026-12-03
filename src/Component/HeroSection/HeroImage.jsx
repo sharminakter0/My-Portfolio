@@ -18,8 +18,8 @@ const HeroImage = () => {
             transition={{ delay: 0.2, duration: 0.8 }}
             src={image}
             alt="Developer"
-            className="relative w-50 h-50 md:w-80 md:h-80 rounded-full object-cover border-4 bg-gradient-to-r from-pink-400 via-purple-500 to-[#b613d7]  border-[#0f0219]
-            hover:border-[#cd41e9] shadow-lg"
+            className="relative w-50 h-50 md:w-80 md:h-80 rounded-full object-cover border-4 bg-gradient-to-r from-pink-400 via-purple-500 to-[#b613d7]  lg:border-[#0f0219]
+            hover:border-[#cd41e9] border-[#cd41e9] shadow-lg"
           />
         </div>
         </div>

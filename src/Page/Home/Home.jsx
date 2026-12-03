@@ -8,6 +8,7 @@ import Projects from '../../Component/MyProject/Projects';
 import Footer from '../../Component/Footer/Footer';
 import Navbar from '../../Component/Header/Navbar';
 import Contact from '../../Component/Contact/Contact';
+import StarBackground from '../../Component/BackgroundStar/StarBackground';
 
 
 const Home = () => {
@@ -15,6 +16,8 @@ const Home = () => {
     <>
 
     <div id="hero" className='bg-[#0f0219] text-white'>
+
+        <StarBackground/>
 <Navbar/>
     <div className=''>
         <HeroMain/>

@@ -1,94 +1,105 @@
-// src/components/Navbar.jsx
-import { Link } from 'react-scroll';
-import { useState } from 'react';
-import { FaBars, FaTimes, FaDownload } from 'react-icons/fa';
-// import logo from '../assets/ChatGPT Image Jun 29, 2025, 08_00_00 PM.png'
+
+import { Link } from "react-scroll";
+import { useState } from "react";
+import { FaBars, FaTimes } from "react-icons/fa";
+
+// তোমার actual image path বসাবে
+import profileImage from "../../assets/logo (2).png";
 
 const Navbar = () => {
   const [open, setOpen] = useState(false);
-  const toggleMenu = () => setOpen(!open);
 
   const navItems = [
-    { id: 1, label: 'Home', to: 'hero' },
-    { id: 2, label: 'About', to: 'about' },
-    { id: 3, label: 'MySkills', to: 'my-skills' },
-    { id: 4, label: 'Education', to: 'education' },
-    { id: 5, label: 'Projects', to: 'projects'},
-    { id: 6, label: 'Contact', to: 'contact' },
+    { id: 1, label: "Home", to: "hero" },
+    { id: 2, label: "About", to: "about" },
+    { id: 3, label: "Skills", to: "my-skills" },
+    { id: 4, label: "Education", to: "education" },
+    { id: 5, label: "Projects", to: "projects" },
+    { id: 6, label: "Contact", to: "contact" },
   ];
 
   return (
-    <header className="fixed top-0 left-0 w-full z-60 bg-gradient-to-r from-[#120515] to-[#240e28] shadow-md shadow-purple-900">
-      <div className="max-w-7xl mx-auto px-4 py-4 flex items-center justify-between">
-        {/* Logo on the left */}
-        <div className='flex items-center gap-8'>
- {/* <img className='w-14' src= {logo} alt="" />  */}
-  <h1 className="text-xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-[#9222e2] to-[#ce6ae2]">
-          {"Sharmin Akter."}
-        </h1>
-        </div>
-     
+    <header className="fixed top-0 left-0 w-full z-[40] navbar-enter">
+      <div className="bg-[#120515]/90 backdrop-blur-xl border-b border-purple-500/20 shadow-lg shadow-purple-950/20">
 
-        {/* Centered Navigation Items - Hidden on mobile */}
-        <nav className="hidden md:flex absolute left-1/2 transform -translate-x-1/2 space-x-8">
-          {navItems.map(({ id, label, to }) => (
-            <Link
-              key={id}
-              to={to}
-              smooth
-                offset={-20} 
-              duration={500}
-              className="cursor-pointer relative group text-gray-300 hover:text-white transition-all"
-            >
-              {label}
-              <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-[#a323bc] transition-all group-hover:w-full"></span>
-            </Link>
-          ))}
-        </nav>
+        <div className="max-w-7xl w-[93%] mx-auto h-[70px] flex items-center justify-between">
 
-        {/* Resume Button - Hidden on mobile */}
-        <div className="hidden md:block">
-          <a
-           
-            download
-            className="flex items-center gap-2 px-4 py-2 rounded-md bg-gradient-to-r from-[#9222e2] to-[#b447ca] text-white hover:from-[#681070] hover:to-[#a932c0] transition-all shadow-md hover:shadow-[#c153d6] hover:scale-105"
-          >
-            <FaDownload className="text-sm" />
-          Download  Resume
+          {/* Logo */}
+          <a href="#hero" className="flex items-center shrink-0">
+            <img
+              src={profileImage}
+              alt="Sharmin Akter"
+              className="w-13 h-10 -mr-2 -mt-1 object-cover "
+            />
+
+            <h1 className="text-lg md:text-xl font-bold bg-gradient-to-r from-[#ac43f7] to-[#ea91fc] bg-clip-text text-transparent whitespace-nowrap">
+              Sharmin
+            </h1>
           </a>
+
+          {/* Desktop Navigation */}
+          <nav className="hidden md:flex items-center gap-5 lg:gap-8">
+            {navItems.map(({ id, label, to }, index) => (
+              <Link
+                key={id}
+                to={to}
+                spy={true}
+                smooth={true}
+                offset={-76}
+                duration={700}
+                onClick={() => setOpen(false)}
+                className="nav-link relative cursor-pointer text-sm lg:text-base text-gray-300 hover:text-white transition-colors duration-300"
+                activeClass="nav-active"
+                style={{
+                  animationDelay: `${index * 100}ms`,
+                }}
+              >
+                {label}
+                <span className="nav-underline"></span>
+              </Link>
+            ))}
+          </nav>
+
+          {/* Mobile Menu Button */}
+          <button
+            onClick={() => setOpen(!open)}
+            className="md:hidden text-white text-2xl p-2 hover:text-purple-400 transition-colors"
+            aria-label={open ? "Close menu" : "Open menu"}
+            aria-expanded={open}
+          >
+            {open ? <FaTimes /> : <FaBars />}
+          </button>
         </div>
 
-        {/* Mobile menu button */}
-        <div className="md:hidden text-gray-200 text-2xl cursor-pointer  transition-colors" onClick={toggleMenu}>
-          {open ? <FaTimes /> : <FaBars />}
+        {/* Mobile Navigation */}
+        <div
+          className={`md:hidden overflow-hidden transition-all duration-500 ease-in-out ${
+            open
+              ? "max-h-[400px] opacity-100 border-t border-purple-500/20"
+              : "max-h-0 opacity-0"
+          }`}
+        >
+          <nav className="max-w-7xl w-[92%] mx-auto py-4 flex flex-col items-center gap-4">
+            {navItems.map(({ id, label, to }, index) => (
+              <Link
+                key={id}
+                to={to}
+                smooth={true}
+                offset={-76}
+                duration={700}
+                onClick={() => setOpen(false)}
+                className="text-gray-300 hover:text-purple-400 cursor-pointer transition-colors duration-300"
+                style={{
+                  transitionDelay: open ? `${index * 50}ms` : "0ms",
+                }}
+              >
+                {label}
+              </Link>
+            ))}
+          </nav>
         </div>
+
       </div>
-
-      {/* Mobile Menu */}
-      {open && (
-        <div className="md:hidden bg-[#230629] text-center py-4 space-y-3">
-          {navItems.map(({ id, label, to }) => (
-            <Link
-              key={id}
-              to={to}
-              smooth
-              duration={500}
-              onClick={toggleMenu}
-              className="block py-2 text-white  transition-colors"
-            >
-              {label}
-            </Link>
-          ))}
-          <a
-          
-            
-            className="inline-flex items-center gap-2 mt-2 px-4 py-2 rounded-md bg-gradient-to-r   from-[#9222e2] to-[#b447ca] text-white"
-          >
-            <FaDownload className="text-sm" />
-            Download Resume
-          </a>
-        </div>
-      )}
     </header>
   );
 };

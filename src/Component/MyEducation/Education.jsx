@@ -19,7 +19,8 @@ const Education = () => {
          initial={{ opacity: 0, y: -30 }}
          whileInView={{ opacity: 1, y: 0 }}
          transition={{ duration: 0.8 }}
-         viewport={{ once: true }}className='text-4xl font-bold mb-3 bg-clip-text text-transparent bg-gradient-to-r from-[#b227c2] to-[#ea46ed]'>My Skills</motion.h1>
+         viewport={{ once: true }}className='text-4xl font-bold mb-3 bg-clip-text text-transparent bg-gradient-to-r from-[#b227c2] to-[#ea46ed]'>University Education
+</motion.h1>
           <div className="w-25 h-1 bg-gradient-to-r from-[#c037f2] to-[#cf2a8d] mx-auto mb-6"></div>
           <p className="max-w-3xl mx-auto text-lg">
             My academic foundation in Computer Science & Engineering
@@ -40,7 +41,7 @@ const Education = () => {
           <div className="absolute -bottom-10 -left-10 w-60 h-60 rounded-full blur-xl"></div>
           
           {/* University Header */}
-          <div className="bg-gradient-to-r from-[#270734] to-[#37004d] p-6 border-b border-gray-700 flex items-center gap-4">
+          <div className="bg-gradient-to-r from-[#270734] to-[#37004d] p-6 border-b border-purple-700 flex items-center gap-4">
             <div className="p-3 rounded-full bg-gradient-to-r from-[#9d1fce] to-[#37004d] text-white">
               <FaUniversity className="text-2xl" />
             </div>
@@ -112,7 +113,7 @@ const Education = () => {
                 repeat: Infinity,
                 ease: "easeInOut",
               }}
-              className="absolute -bottom-5 -right-5 w-16 h-16 rounded-full bg-cyan-400/10 blur-md"
+              className="absolute -bottom-5 -right-5 w-20 h-16 rounded-full bg-[#2e033e] blur-md"
             />
           </div>
         </motion.div>
