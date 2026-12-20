@@ -5,13 +5,13 @@ import "./HeroImage.css";
 
 const HeroImage = () => {
   return (
-    <div className="flex justify-center items-center py-10">
+    <div className="flex justify-center items-center md:py-10">
 
       <Motion.div
         initial={{ opacity: 0, scale: 0.9 }}
         animate={{ opacity: 1, scale: 1 }}
         transition={{ duration: 0.8 }}
-        className="hero-image-system group relative flex items-center justify-center w-[260px] h-[250px] md:w-[390px] md:h-[390px]"
+        className="hero-image-system group relative flex items-center justify-center w-[260px] h-[250px] md:w-[385px] md:h-[385px]"
       >
 
         {/* Background Glow */}

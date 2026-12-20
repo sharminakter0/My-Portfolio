@@ -9,14 +9,14 @@ const HeroMain = () => {
   return (
     <section
       id="hero"
-      className="relative min-h-screen flex items-center overflow-hidden pt-5 md:pt-15 pb-16"
+      className="relative min-h-screen flex items-center overflow-hidden  md:pt-1 "
     >
       {/* Technology Animation */}
       <HeroTechBackground/>
 
       {/* Main Content */}
       <div className="relative z-10 max-w-7xl w-[92%] mx-auto">
-        <div className="grid grid-cols-1 lg:grid-cols-[1.2fr_0.8fr] items-center gap-12">
+        <div className="grid grid-cols-1 lg:grid-cols-[1.2fr_0.8fr] items-center gap-5     md:gap-12">
 
           <div className="order-2 lg:order-1">
             <HeroText />

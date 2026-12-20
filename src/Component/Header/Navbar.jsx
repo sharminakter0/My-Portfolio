@@ -1,9 +1,6 @@
-
 import { Link } from "react-scroll";
 import { useState } from "react";
 import { FaBars, FaTimes } from "react-icons/fa";
-
-// তোমার actual image path বসাবে
 import profileImage from "../../assets/logo (2).png";
 
 const Navbar = () => {
@@ -21,9 +18,7 @@ const Navbar = () => {
   return (
     <header className="fixed top-0 left-0 w-full z-[40] navbar-enter">
       <div className="bg-[#120515]/90 backdrop-blur-xl border-b border-purple-500/20 shadow-lg shadow-purple-950/20">
-
         <div className="max-w-7xl w-[93%] mx-auto h-[65px] flex items-center justify-between">
-
           {/* Logo */}
           <a href="#hero" className="flex items-center shrink-0">
             <img
@@ -45,7 +40,7 @@ const Navbar = () => {
                 to={to}
                 spy={true}
                 smooth={true}
-                offset={-10}
+                offset={-20}
                 duration={700}
                 onClick={() => setOpen(false)}
                 className="nav-link relative cursor-pointer text-sm lg:text-base text-gray-300 hover:text-white transition-colors duration-300"
@@ -98,7 +93,6 @@ const Navbar = () => {
             ))}
           </nav>
         </div>
-
       </div>
     </header>
   );

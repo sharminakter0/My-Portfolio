@@ -1,68 +1,215 @@
-import React from 'react';
-import image from "../../assets/WhatsApp_Image_2025-08-08_at_1.46.06_PM-removebg-preview.png"
-import { Link } from 'react-router';
-import { motion } from "framer-motion";
+import React from "react";
+import image from "../../assets/WhatsApp_Image_2025-08-08_at_1.46.06_PM-removebg-preview.png";
+import { motion as Motion } from "framer-motion";
+
+import {
+  FaCode,
+  FaLaptopCode,
+  FaDatabase,
+  FaBookOpen,
+  FaMountain,
+  FaCompass,
+  FaLightbulb,
+} from "react-icons/fa";
+
+import "./About.css";
+
+const fadeUp = {
+  hidden: {
+    opacity: 0,
+    y: 45,
+  },
+  visible: {
+    opacity: 1,
+    y: 0,
+  },
+};
 
 const About = () => {
-    return (
-        <div id="about" className='w-11/12 mx-auto mt-9 py-20 px-4'>
-            <div className='text-center mb-13'>
-                <motion.h1 
-                   initial={{ opacity: 0, y: -30 }}
-                 whileInView={{ opacity: 1, y: 0 }}
-                 transition={{ duration: 0.8 }}
-                 viewport={{ once: true }}className='text-4xl font-bold mb-3 bg-clip-text text-transparent bg-gradient-to-r from-[#b227c2] to-[#ea46ed]'>About Me</motion.h1>
-                  <div className="w-25 h-1 bg-gradient-to-r from-[#c037f2] to-[#cf2a8d] mx-auto mb-6"></div>
-            <motion.p
-                      initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          transition={{ delay: 0.2, duration: 0.8 }}
-          viewport={{ once: true }}>The creative mind behind innovative web solutions</motion.p>
+  return (
+    <section
+      id="about"
+      className="max-w-7xl mx-auto w-[92%]"
+    >
+      {/* Section Heading */}
+      <Motion.div
+        variants={fadeUp}
+        initial="hidden"
+        whileInView="visible"
+        transition={{ duration: 0.7 }}
+        viewport={{ once: true, amount: 0.2 }}
+        className="text-center mb-13"
+      >
+        <h1 className="text-4xl font-bold mb-3 bg-clip-text text-transparent bg-gradient-to-r from-[#b227c2] to-[#ea46ed]">
+          About Me
+        </h1>
+
+        <div className="w-25 h-1 rounded-full bg-gradient-to-r from-[#c037f2] to-[#cf2a8d] mx-auto mb-6" />
+
+        <p className="text-gray-400">
+          Curious by nature, creative by passion, developer by choice.
+        </p>
+      </Motion.div>
+
+      {/* Main Content */}
+      <div className="grid grid-cols-1 lg:grid-cols-[1fr_0.85fr_1fr] items-center gap-8 lg:gap-6">
+
+        {/* Left Card */}
+        <Motion.div
+          variants={fadeUp}
+          initial="hidden"
+          whileInView="visible"
+          transition={{ duration: 0.8, delay: 0.1 }}
+          viewport={{ once: true, amount: 0.15 }}
+          className="about-glass-card order-2 lg:order-1 h-full p-6 rounded-2xl"
+        >
+          {/* Background Icons */}
+          <div
+            className="about-card-icons"
+            aria-hidden="true"
+          >
+            <FaCode className="about-bg-icon icon-one" />
+            <FaLaptopCode className="about-bg-icon icon-two" />
+            <FaDatabase className="about-bg-icon icon-three" />
+          </div>
+
+          {/* Card Heading */}
+          <h3 className="about-card-heading text-xl font-semibold mb-4">
+            <span className="about-heading-icon">
+              <FaLaptopCode />
+            </span>
+
+            My Journey & Passion
+          </h3>
+
+          {/* Card Description */}
+          <p className="text-gray-300 text-sm leading-relaxed">
+            Hello! I'm Sharmin Akter, a passionate Full Stack
+            Developer and Computer Science and Engineering
+            student at the University of Global Village.
+            My programming journey began with a curiosity
+            about how websites work, which gradually grew
+            into a passion for building meaningful digital
+            experiences.
+          </p>
+
+          <p className="text-gray-300 text-sm leading-relaxed pt-4">
+            I enjoy developing responsive interfaces,
+            building REST APIs, working with databases,
+            and solving real-world problems. I believe in
+            writing clean, maintainable code and creating
+            applications that are both functional and
+            user-friendly.
+          </p>
+        </Motion.div>
+
+        {/* Center Image */}
+        <Motion.div
+          variants={fadeUp}
+          initial="hidden"
+          whileInView="visible"
+          transition={{ duration: 0.8, delay: 0.25 }}
+          viewport={{ once: true, amount: 0.2 }}
+          className="order-1 lg:order-2 flex justify-center items-center"
+        >
+          <div className="about-image-wrapper">
+
+            <div className="about-image-glow" />
+
+            <div className="about-image-ring" />
+
+            <div className="about-image-frame">
+              <img
+                src={image}
+                alt="About me"
+                loading="lazy"
+                className="about-profile-image"
+              />
             </div>
-            {/* Content */}
-            <div className='flex flex-col lg:flex-row gap-20 lg:gap-35'>
-            {/* Image side */}
-            <motion.div  
-                      initial={{ opacity: 0, x: -50 }}
-          whileInView={{ opacity: 1, x: 0 }}
-          transition={{ duration: 1 }}
-          viewport={{ once: true }}
-            className='flex-1/3 '>
-                <img className='h-60 w-60 lg:h-80 lg:w-80 rounded-full bg- shadow-lg shadow-purple-500 border-4 border-purple-500 lg:border-white hover:border-purple-500' src={image} alt="About me" />
 
-            </motion.div>
+          </div>
+        </Motion.div>
 
-            <motion.div 
-                 initial={{ opacity: 0, x: 50 }}
-          whileInView={{ opacity: 1, x: 0 }}
-          transition={{ duration: 1 }}
-          viewport={{ once: true }}className='flex-2/3'>
-                <h3 className='mb-2 text-2xl font-semibold '>Turning Ideas Into Experiences</h3>
-                <p className='text-gray-300'>Hello! I’m Sharmin Akter, a passionate and dedicated BSc in CSE student at the University of Global Village. My programming journey began with a curiosity to understand how websites and applications work, and over time, that curiosity turned into a deep passion for web development.</p>
+        {/* Right Card */}
+        <Motion.div
+          variants={fadeUp}
+          initial="hidden"
+          whileInView="visible"
+          transition={{ duration: 0.8, delay: 0.4 }}
+          viewport={{ once: true, amount: 0.15 }}
+          className="about-glass-card order-3 h-full p-6 rounded-2xl flex flex-col"
+        >
+          {/* Background Icons */}
+          <div
+            className="about-card-icons"
+            aria-hidden="true"
+          >
+            <FaMountain className="about-bg-icon icon-one" />
+            <FaBookOpen className="about-bg-icon icon-two" />
+            <FaCompass className="about-bg-icon icon-three" />
+          </div>
 
-               <p className='text-gray-300 pt-2'>I approach each project with a unique blend of technical precision and creative thinking. Whether it's building responsive interfaces or solving complex problems, I believe in writing clean, maintainable code.</p>
-                <p className='text-gray-300 py-2'>
-                    Beyond coding, I'm an active contributor to developer communities and enjoy mentoring newcomers. When I'm not at my desk, you'll find me exploring new technologies or hiking for creative inspiration.
-                </p>
-              <p className='text-gray-300 py-2'>
-                    I believe my blend of technical skills, creativity, and dedication makes me a strong candidate for projects that require both innovation and precision. I’m always excited to take on new challenges and bring ideas to life.
-                </p>
+          {/* Card Heading */}
+          <h3 className="about-card-heading text-xl font-semibold mb-4">
+            <span className="about-heading-icon">
+              <FaLightbulb />
+            </span>
 
+            Beyond the Code
+          </h3>
 
-                <div className='gap-5 mt-6 flex '>
-                     <a href="#contact" className='px-5 py-2 rounded-lg bg-[#9222e2] text-white font-semibold shadow-lg hover:scale-105 hover:bg-[#a932c0] transition duration-300'>Let's Collaboate</a>
-                    
-                     <a href="#projects" className='px-5 py-2 rounded-lg bg-[#9222e2] text-white font-semibold shadow-lg hover:scale-105 hover:bg-[#a932c0] transition duration-300'>View Project</a>
-                   
-                </div>
+          {/* Card Description */}
+          <p className="text-gray-300 text-sm leading-relaxed">
+            I am a curious, creative, and dedicated person
+            who enjoys continuous learning, collaboration,
+            and exploring new ideas. I believe every challenge
+            is an opportunity to grow and improve.
+          </p>
 
-            </motion.div>
-              
+          <p className="text-gray-300 text-sm leading-relaxed pt-4">
+            Outside programming, I enjoy hiking, discovering
+            new places, and finding inspiration in everyday
+            experiences. I also enjoy connecting with developer
+            communities and sharing knowledge with others.
+            My goal is to create technology that makes a
+            meaningful difference.
+          </p>
 
+          {/* Animated Buttons */}
+          <div className="flex flex-wrap gap-3 pt-6 mt-auto">
 
-            </div>
-        </div>
-    );
+            <Motion.a
+              href="#contact"
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5, delay: 0.5 }}
+              whileHover={{ y: -4 }}
+              whileTap={{ scale: 0.96 }}
+              className="px-4 py-2.5 rounded-lg bg-gradient-to-r from-fuchsia-600 to-purple-600 text-white text-sm font-semibold shadow-lg shadow-purple-600/20"
+            >
+              Let's Collaborate
+            </Motion.a>
+
+            <Motion.a
+              href="#projects"
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5, delay: 0.65 }}
+              whileHover={{ y: -4 }}
+              whileTap={{ scale: 0.96 }}
+              className="px-4 py-2.5 rounded-lg border border-purple-400/40 bg-white/5 hover:bg-purple-500/10 text-white text-sm font-semibold transition-colors"
+            >
+              View Projects
+            </Motion.a>
+
+          </div>
+        </Motion.div>
+
+      </div>
+    </section>
+  );
 };
 
 export default About;
