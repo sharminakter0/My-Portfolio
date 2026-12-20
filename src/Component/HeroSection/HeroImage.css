@@ -1,0 +1,134 @@
+/* Profile Image */
+.hero-profile-image {
+  background: linear-gradient(
+    135deg,
+    #453078,
+    #7852b0,
+    #9564c9
+  );
+
+  border: 3px solid rgba(167, 139, 250, 0.15);
+
+  filter: brightness(1);
+
+  box-shadow: 0 0 30px rgba(139, 92, 246, 0.15);
+
+  transition:
+    filter 0.6s ease,
+    transform 0.6s ease,
+    box-shadow 0.6s ease,
+    border-color 0.6s ease;
+}
+
+/* Background Glow */
+.hero-image-glow {
+  position: absolute;
+  inset: 15%;
+  border-radius: 50%;
+  background: #9333ea;
+  filter: blur(45px);
+  opacity: 0.15;
+  transition: opacity 0.6s ease;
+  pointer-events: none;
+}
+
+/* Common Orbit */
+.hero-orbit {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+/* More Visible Circle */
+.hero-orbit-inner {
+  width: 86%;
+  height: 86%;
+  border: 1.5px solid rgba(167, 139, 250, 0.45);
+
+  animation: orbit-clockwise 24s linear infinite;
+}
+
+/* Less Visible Circle */
+.hero-orbit-outer {
+  width: 100%;
+  height: 100%;
+  border: 1px solid rgba(167, 139, 250, 0.15);
+
+  animation: orbit-anticlockwise 36s linear infinite;
+}
+
+/* Glowing Planet Dots */
+.orbit-dot {
+  position: absolute;
+  top: -4px;
+  left: calc(50% - 4px);
+
+  width: 8px;
+  height: 8px;
+
+  border-radius: 50%;
+  background: #a78bfa;
+
+  box-shadow:
+    0 0 8px #a855f7,
+    0 0 16px #9333ea;
+}
+
+.orbit-dot-second {
+  top: auto;
+  bottom: -4px;
+}
+
+/* Outer Circle Small Dot */
+.hero-orbit-outer .orbit-dot {
+  width: 6px;
+  height: 6px;
+  top: -3px;
+  opacity: 0.7;
+}
+
+/* Modern Hover Effect */
+.hero-image-system:hover .hero-profile-image {
+  filter: brightness(1.05);
+  transform: scale(1.035);
+
+  border-color: rgba(192, 132, 252, 0.65);
+
+  box-shadow:
+    0 0 25px rgba(168, 85, 247, 0.4),
+    0 0 55px rgba(147, 51, 234, 0.25);
+}
+
+.hero-image-system:hover .hero-image-glow {
+  opacity: 0.5;
+}
+
+/* Orbit Animations */
+@keyframes orbit-clockwise {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes orbit-anticlockwise {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .hero-orbit {
+    animation: none;
+  }
+
+  .hero-profile-image {
+    transition: none;
+  }
+}

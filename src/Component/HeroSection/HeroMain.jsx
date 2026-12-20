@@ -1,26 +1,35 @@
-import React from 'react';
-import HeroText from './HeroText';
-import HeroImage from './HeroImage';
+
+import React from "react";
+import HeroText from "./HeroText";
+import HeroImage from "./HeroImage";
+import HeroTechBackground from "./HeroTechBackground";
 
 
 const HeroMain = () => {
-    return (
-        <>
-        <div></div>
-        <div id="hero" className=' max-w-7xl mx-auto pt-30 lg:pt-35 pb-20 px-4 shadow-md   '>
-        <div className=' flex flex-col-reverse lg:flex-row gap-25 '>
-            <div className="flex-2/3">
-          <HeroText ></HeroText></div>  
+  return (
+    <section
+      id="hero"
+      className="relative min-h-screen flex items-center overflow-hidden pt-5 md:pt-15 pb-16"
+    >
+      {/* Technology Animation */}
+      <HeroTechBackground/>
 
-          <div  className="flex-1/3">
-          <HeroImage ></HeroImage></div>
-           </div>
-             
-         
+      {/* Main Content */}
+      <div className="relative z-10 max-w-7xl w-[92%] mx-auto">
+        <div className="grid grid-cols-1 lg:grid-cols-[1.2fr_0.8fr] items-center gap-12">
+
+          <div className="order-2 lg:order-1">
+            <HeroText />
+          </div>
+
+          <div className="order-1 lg:order-2">
+            <HeroImage />
+          </div>
+
         </div>
-        
-        </>
-    );
+      </div>
+    </section>
+  );
 };
 
 export default HeroMain;

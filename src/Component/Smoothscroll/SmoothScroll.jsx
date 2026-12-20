@@ -8,7 +8,7 @@ const SmoothScroll = () => {
       autoRaf: true,
       duration: 1,
       smoothWheel: true,
-      wheelMultiplier: 0.8,
+      wheelMultiplier: 1,
       touchMultiplier: 1,
     });
 

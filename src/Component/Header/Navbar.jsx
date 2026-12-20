@@ -22,7 +22,7 @@ const Navbar = () => {
     <header className="fixed top-0 left-0 w-full z-[40] navbar-enter">
       <div className="bg-[#120515]/90 backdrop-blur-xl border-b border-purple-500/20 shadow-lg shadow-purple-950/20">
 
-        <div className="max-w-7xl w-[93%] mx-auto h-[70px] flex items-center justify-between">
+        <div className="max-w-7xl w-[93%] mx-auto h-[65px] flex items-center justify-between">
 
           {/* Logo */}
           <a href="#hero" className="flex items-center shrink-0">
@@ -45,7 +45,7 @@ const Navbar = () => {
                 to={to}
                 spy={true}
                 smooth={true}
-                offset={-15}
+                offset={-10}
                 duration={700}
                 onClick={() => setOpen(false)}
                 className="nav-link relative cursor-pointer text-sm lg:text-base text-gray-300 hover:text-white transition-colors duration-300"
@@ -79,13 +79,13 @@ const Navbar = () => {
               : "max-h-0 opacity-0"
           }`}
         >
-          <nav className="max-w-7xl w-[92%] mx-auto py-4 flex flex-col items-center gap-4">
+          <nav className="max-w-7xl w-[92%] mx-auto py-3 flex flex-col items-center gap-4">
             {navItems.map(({ id, label, to }, index) => (
               <Link
                 key={id}
                 to={to}
                 smooth={true}
-                offset={-15}
+                offset={-10}
                 duration={700}
                 onClick={() => setOpen(false)}
                 className="text-gray-300 hover:text-purple-400 cursor-pointer transition-colors duration-300"

@@ -1,7 +1,7 @@
 import React from 'react';
 import { FaGithub,  FaLinkedin, FaFacebook, FaInstagram } from 'react-icons/fa';
 import { FiMail } from 'react-icons/fi';
-import { motion } from 'framer-motion';
+import { motion as Motion } from 'framer-motion';
 
 const HeroSocialIcon = () =>{
 
@@ -48,14 +48,14 @@ const HeroSocialIcon = () =>{
         },
       ];
     return (
-         <motion.div
+         <Motion.div
             className="flex flex-col "
             variants={itemVariants}
           >
            
             <div className="flex gap-4">
               {socialLinks.map(({ id, icon, url, color, bg }) => (
-                <motion.a
+                <Motion.a
                   key={id}
                   href={url}
                   target="_blank"
@@ -69,10 +69,10 @@ const HeroSocialIcon = () =>{
                   whileTap={{ scale: 0.9 }}
                 >
                   {icon}
-                </motion.a>
+                </Motion.a>
               ))}
             </div>
-          </motion.div>
+          </Motion.div>
     );
 };
 
