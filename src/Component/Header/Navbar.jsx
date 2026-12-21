@@ -11,8 +11,10 @@ const Navbar = () => {
     { id: 2, label: "About", to: "about" },
     { id: 3, label: "Skills", to: "my-skills" },
     { id: 4, label: "Education", to: "education" },
-    { id: 5, label: "Projects", to: "projects" },
-    { id: 6, label: "Contact", to: "contact" },
+    { id: 5, label: "Experience", to: "experience" },
+    { id: 6, label: "Projects", to: "projects" },
+    { id: 7, label: "Contact", to: "contact" },
+
   ];
 
   return (
@@ -33,7 +35,7 @@ const Navbar = () => {
           </a>
 
           {/* Desktop Navigation */}
-          <nav className="hidden md:flex items-center gap-5 lg:gap-8">
+          <nav className="hidden md:flex items-center gap-5 lg:gap-5">
             {navItems.map(({ id, label, to }, index) => (
               <Link
                 key={id}

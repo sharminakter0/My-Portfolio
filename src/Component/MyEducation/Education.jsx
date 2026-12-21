@@ -97,7 +97,7 @@ const Education = () => {
 
   return (
     <section id="education" className="">
-      <div className="mx-w-7xl w-[93%] mx-auto">
+      <div className="mx-w-7xl md:w-[93%] w-[90%] mx-auto">
 
         {/* Section Heading */}
         <Motion.div

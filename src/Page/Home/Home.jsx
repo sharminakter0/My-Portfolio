@@ -10,6 +10,7 @@ import Navbar from '../../Component/Header/Navbar';
 import Contact from '../../Component/Contact/Contact';
 import StarBackground from '../../Component/BackgroundStar/StarBackground';
 import SmoothScroll from '../../Component/Smoothscroll/SmoothScroll';
+import Experience from '../../Component/Experience/Experience';
 
 
 const Home = () => {
@@ -26,6 +27,8 @@ const Home = () => {
     <About></About>
     <MySkills></MySkills>
     <Education></Education>
+
+    <Experience/>
     <Projects></Projects>
 
     <Contact></Contact>

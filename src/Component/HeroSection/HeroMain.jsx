@@ -15,7 +15,7 @@ const HeroMain = () => {
       <HeroTechBackground/>
 
       {/* Main Content */}
-      <div className="relative z-10 max-w-7xl w-[92%] mx-auto">
+      <div className="relative z-10 max-w-7xl md:w-[92%] w-[90%] mx-auto">
         <div className="grid grid-cols-1 lg:grid-cols-[1.2fr_0.8fr] items-center gap-5     md:gap-12">
 
           <div className="order-2 lg:order-1">
