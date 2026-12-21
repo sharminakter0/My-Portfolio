@@ -79,7 +79,7 @@ const Experience = () => {
             Career Journey
           </p>
 
-          <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold">
+          <h2 className="text-3xl md:text-4xl font-bold">
             <span className="text-white">Work </span>
 
             <span className="bg-gradient-to-r from-purple-400 via-pink-400 to-purple-500 bg-clip-text text-transparent">

@@ -1,0 +1,1508 @@
+/* =========================================
+   PREMIUM PROJECT DETAILS PAGE
+========================================= */
+
+.project-details-page {
+  --pd-primary: #c084fc;
+  --pd-secondary: #ea46ed;
+  --pd-muted: #bba9c8;
+  --pd-border: rgba(192, 132, 252, 0.16);
+
+  position: relative;
+  isolation: isolate;
+  min-height: 100vh;
+  padding: 35px 0 25px;
+  background: #100515;
+  color: #f5edf9;
+  overflow: hidden;
+}
+
+.project-details-page * {
+  box-sizing: border-box;
+}
+
+.pd-container {
+  position: relative;
+  z-index: 1;
+  width: 92%;
+  max-width: 1150px;
+  margin: 0 auto;
+}
+
+/* =========================================
+   ANIMATED BACKGROUND
+========================================= */
+
+.pd-background {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.pd-glow {
+  position: absolute;
+  width: 450px;
+  height: 450px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(147, 51, 234, 0.12),
+    transparent 70%
+  );
+  animation: pdGlowMove 22s ease-in-out infinite alternate;
+}
+
+.pd-glow-one {
+  top: -100px;
+  left: -180px;
+}
+
+.pd-glow-two {
+  top: 700px;
+  right: -180px;
+  animation-delay: -11s;
+}
+
+.pd-particle {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: #c084fc;
+  box-shadow: 0 0 6px #c084fc;
+  animation: pdParticleFloat 12s ease-in-out infinite;
+}
+
+/* =========================================
+   TOP NAVIGATION
+========================================= */
+
+.pd-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 28px;
+}
+
+.pd-back-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #c084fc;
+  font-size: 13px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.pd-back-button svg {
+  transition: transform 0.3s ease;
+}
+
+.pd-back-button:hover {
+  color: #f0abfc;
+}
+
+.pd-back-button:hover svg {
+  transform: translateX(-5px);
+}
+
+.pd-project-count {
+  color: #a98cba;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 2px;
+}
+
+/* =========================================
+   PROJECT HERO
+========================================= */
+
+.pd-hero {
+  margin-bottom: 23px;
+}
+
+.pd-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-bottom: 18px;
+}
+
+.pd-tags span {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 13px;
+  border: 1px solid rgba(192, 132, 252, 0.25);
+  border-radius: 30px;
+  background: rgba(168, 85, 247, 0.07);
+  color: #d8b4fe;
+  font-size: 11px;
+  font-weight: 500;
+  transition: 0.3s ease;
+}
+
+.pd-tags span:hover {
+  border-color: #c084fc;
+  background: rgba(168, 85, 247, 0.15);
+}
+
+.pd-tags svg {
+  font-size: 14px;
+  animation: pdIconFloat 5s ease-in-out infinite;
+}
+
+/* Continuous Gradient Heading */
+
+.pd-gradient-text {
+  background: linear-gradient(
+    110deg,
+    #b227c2,
+    #ea46ed,
+    #d8b4fe,
+    #a855f7,
+    #b227c2
+  );
+
+  background-size: 300% 100%;
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: pdGradientFlow 9s linear infinite;
+}
+
+.pd-hero h1 {
+  width: fit-content;
+  font-size: clamp(32px, 5vw, 50px);
+  font-weight: 750;
+  line-height: 1.2;
+  letter-spacing: -1px;
+  margin: 0 0 12px;
+}
+
+.pd-tagline {
+  color: var(--pd-muted);
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+/* =========================================
+   PROJECT SHOWCASE
+========================================= */
+
+.pd-showcase {
+  position: relative;
+  width: 100%;
+  padding: 7px;
+  background: #1b0d23;
+  border: 1px solid rgba(192, 132, 252, 0.25);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+}
+
+.pd-main-image {
+  display: block;
+  width: 100%;
+  max-height: 440px;
+  object-fit: contain;
+  border-radius: 10px;
+  transition: transform 0.7s ease;
+}
+
+.pd-showcase:hover .pd-main-image {
+  transform: scale(1.015);
+}
+
+.pd-image-link {
+  position: absolute;
+  bottom: 20px;
+  left: 20px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 15px;
+  background: rgba(16, 5, 21, 0.92);
+  border: 1px solid rgba(192, 132, 252, 0.4);
+  border-radius: 25px;
+  color: white;
+  font-size: 11px;
+  text-decoration: none;
+  transition: 0.3s ease;
+}
+
+.pd-image-link:hover {
+  background: #9333ea;
+  transform: translateY(-3px);
+}
+
+/* =========================================
+   PROJECT STATISTICS
+========================================= */
+
+.pd-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 15px;
+  margin: 20px 0 45px;
+}
+
+.pd-stat-card {
+  position: relative;
+  text-align: center;
+  padding: 23px 12px;
+  border: 1px solid var(--pd-border);
+  border-radius: 12px;
+  background: linear-gradient(
+    145deg,
+    #23112e,
+    #190c22
+  );
+  transition: border-color 0.35s ease,
+    box-shadow 0.35s ease;
+}
+
+.pd-stat-card:hover {
+  border-color: #a855f7;
+  box-shadow: 0 5px 25px rgba(168, 85, 247, 0.13);
+}
+
+.pd-stat-icon {
+  display: block;
+  margin: 0 auto 10px;
+  color: #c084fc;
+  font-size: 25px;
+  animation: pdIconFloat 5s ease-in-out infinite;
+  animation-delay: var(--float-delay, 0s);
+}
+
+.pd-stat-card h3 {
+  color: #f4e9ff;
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.pd-stat-card p {
+  color: var(--pd-muted);
+  font-size: 12px;
+  margin-top: 7px;
+}
+
+/* =========================================
+   COMMON SECTION LAYOUT
+========================================= */
+
+.pd-section {
+  position: relative;
+  margin-bottom: 45px;
+}
+
+.pd-section-heading {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 23px;
+}
+
+.pd-section-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 49px;
+  height: 49px;
+  border-radius: 12px;
+  background: linear-gradient(
+    145deg,
+    rgba(168, 85, 247, 0.2),
+    rgba(168, 85, 247, 0.06)
+  );
+  border: 1px solid rgba(192, 132, 252, 0.25);
+  color: #d8b4fe;
+  font-size: 23px;
+  transition: 0.35s ease;
+}
+
+.pd-section-icon svg {
+  animation: pdIconFloat 5s ease-in-out infinite;
+}
+
+.pd-section-heading:hover .pd-section-icon {
+  border-color: #c084fc;
+  box-shadow: 0 0 18px rgba(168, 85, 247, 0.25);
+}
+
+.pd-section-heading-text {
+  flex-shrink: 0;
+  max-width: calc(100% - 64px);
+}
+
+.pd-section-number {
+  display: block;
+  color: #a98cba;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 2.5px;
+  margin-bottom: 5px;
+}
+
+.pd-section-heading h2 {
+  width: fit-content;
+  font-size: clamp(20px, 3vw, 27px);
+  font-weight: 700;
+  line-height: 1.4;
+  margin: 0 0 5px;
+}
+
+.pd-section-heading p {
+  color: var(--pd-muted);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.pd-section-decoration {
+  flex: 1;
+  height: 1px;
+  margin-left: 10px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(192, 132, 252, 0.5),
+    transparent
+  );
+  background-size: 200% 100%;
+  animation: pdGradientFlow 8s linear infinite;
+}
+
+/* =========================================
+   PROJECT OVERVIEW
+========================================= */
+
+.pd-overview-card {
+  position: relative;
+  padding: 27px;
+  border: 1px solid var(--pd-border);
+  border-radius: 14px;
+  background: linear-gradient(
+    135deg,
+    #21112d,
+    #190c22
+  );
+  overflow: hidden;
+}
+
+.pd-overview-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #9333ea,
+    #ea46ed,
+    transparent
+  );
+  background-size: 200% 100%;
+  animation: pdGradientFlow 8s linear infinite;
+}
+
+.pd-overview-content h3 {
+  color: #d8b4fe;
+  font-size: 19px;
+  font-weight: 600;
+  line-height: 1.6;
+  margin-bottom: 13px;
+}
+
+.pd-overview-content p {
+  color: var(--pd-muted);
+  font-size: 14px;
+  line-height: 1.95;
+}
+
+.pd-overview-meta {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 15px;
+  padding-top: 23px;
+  margin-top: 23px;
+  border-top: 1px solid var(--pd-border);
+}
+
+.pd-meta-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.pd-meta-item > svg {
+  flex-shrink: 0;
+  color: #c084fc;
+  font-size: 24px;
+  animation: pdIconFloat 6s ease-in-out infinite;
+}
+
+.pd-meta-item span {
+  display: block;
+  color: #a98cba;
+  font-size: 10px;
+  margin-bottom: 5px;
+}
+
+.pd-meta-item h4 {
+  color: #eadcf4;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.6;
+}
+
+/* =========================================
+   PROJECT OBJECTIVES
+========================================= */
+
+.pd-objective-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 15px;
+}
+
+.pd-objective-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 15px;
+  padding: 20px;
+  border: 1px solid var(--pd-border);
+  border-radius: 11px;
+  background: #1e1028;
+  transition: border-color 0.3s ease,
+    background 0.3s ease;
+}
+
+.pd-objective-card:hover {
+  background: #251230;
+  border-color: rgba(192, 132, 252, 0.5);
+}
+
+.pd-objective-icon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  color: #c084fc;
+  background: rgba(168, 85, 247, 0.12);
+  font-size: 19px;
+}
+
+.pd-objective-icon svg {
+  transition: transform 0.3s ease;
+}
+
+.pd-objective-card:hover .pd-objective-icon svg {
+  transform: scale(1.2) rotate(-8deg);
+}
+
+.pd-objective-card span {
+  color: #c084fc;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+}
+
+.pd-objective-card p {
+  color: #d4c2df;
+  font-size: 13px;
+  line-height: 1.8;
+  margin-top: 7px;
+}
+
+/* =========================================
+   KEY FEATURES & USER ROLES
+========================================= */
+
+.pd-feature-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.pd-feature-card,
+.pd-role-card {
+  position: relative;
+  min-width: 0;
+  height: 100%;
+  padding: 23px;
+  border: 1px solid var(--pd-border);
+  border-radius: 13px;
+  background: linear-gradient(
+    145deg,
+    #23122e,
+    #190c23
+  );
+  overflow: hidden;
+  transition: border-color 0.35s ease,
+    box-shadow 0.35s ease;
+}
+
+.pd-feature-card:hover,
+.pd-role-card:hover {
+  border-color: rgba(192, 132, 252, 0.55);
+  box-shadow: 0 6px 25px rgba(168, 85, 247, 0.1);
+}
+
+.pd-feature-number {
+  position: absolute;
+  top: 12px;
+  right: 17px;
+  color: rgba(192, 132, 252, 0.13);
+  font-size: 34px;
+  font-weight: 800;
+  transition: color 0.3s ease;
+}
+
+.pd-feature-card:hover .pd-feature-number {
+  color: rgba(192, 132, 252, 0.25);
+}
+
+.pd-feature-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 45px;
+  height: 45px;
+  margin-bottom: 17px;
+  border-radius: 10px;
+  background: rgba(168, 85, 247, 0.12);
+  border: 1px solid rgba(192, 132, 252, 0.2);
+  color: #d8b4fe;
+  font-size: 23px;
+  transition: 0.35s ease;
+}
+
+.pd-feature-icon svg {
+  animation: pdIconFloat 6s ease-in-out infinite;
+}
+
+.pd-feature-card:hover .pd-feature-icon,
+.pd-role-card:hover .pd-feature-icon {
+  background: rgba(168, 85, 247, 0.22);
+  box-shadow: 0 0 20px rgba(168, 85, 247, 0.2);
+  transform: rotate(-6deg) scale(1.08);
+}
+
+.pd-feature-card h3,
+.pd-role-card h3 {
+  color: #f1e4f9;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.6;
+  margin-bottom: 9px;
+}
+
+.pd-feature-card p,
+.pd-role-card p {
+  color: var(--pd-muted);
+  font-size: 13px;
+  line-height: 1.85;
+}
+
+/* User Roles */
+
+.pd-role-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.pd-role-card {
+  text-align: center;
+}
+
+.pd-role-card .pd-feature-icon {
+  margin: 0 auto 17px;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+}
+
+/* =========================================
+   TECHNOLOGY STACK
+========================================= */
+
+.pd-tech-grid {
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fit,
+    minmax(120px, 1fr)
+  );
+  gap: 14px;
+}
+
+.pd-tech-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  min-height: 120px;
+  padding: 20px 10px;
+  border: 1px solid var(--pd-border);
+  border-radius: 12px;
+  background: linear-gradient(
+    145deg,
+    #23122e,
+    #190c23
+  );
+  transition: border-color 0.35s ease,
+    box-shadow 0.35s ease;
+}
+
+.pd-tech-icon {
+  color: var(--tech-color, #c084fc);
+  font-size: 37px;
+  animation: pdIconFloat 5s ease-in-out infinite;
+  animation-delay: var(--float-delay, 0s);
+  transition: filter 0.3s ease;
+}
+
+.pd-tech-card span {
+  color: #d8c7e4;
+  font-size: 12px;
+  font-weight: 500;
+  text-align: center;
+}
+
+.pd-tech-card:hover {
+  border-color: #c084fc;
+  box-shadow: 0 5px 20px rgba(168, 85, 247, 0.15);
+}
+
+.pd-tech-card:hover .pd-tech-icon {
+  filter: drop-shadow(
+    0 0 8px var(--tech-color, #c084fc)
+  );
+}
+
+/* =========================================
+   DEVELOPMENT CHALLENGES
+========================================= */
+
+.pd-challenge-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 15px;
+}
+
+.pd-challenge-card {
+  position: relative;
+  padding: 21px;
+  border: 1px solid var(--pd-border);
+  border-left: 3px solid #a855f7;
+  border-radius: 11px;
+  background: linear-gradient(
+    135deg,
+    #23112e,
+    #190c23
+  );
+  transition: 0.35s ease;
+}
+
+.pd-challenge-card:hover {
+  border-color: #a855f7;
+  background: #281335;
+}
+
+.pd-challenge-heading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 13px;
+  color: #c084fc;
+}
+
+.pd-challenge-heading svg {
+  font-size: 21px;
+  animation: pdIconFloat 5s ease-in-out infinite;
+}
+
+.pd-challenge-heading span {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 1.8px;
+}
+
+.pd-challenge-card p {
+  color: #d4c2df;
+  font-size: 13px;
+  line-height: 1.85;
+}
+
+/* =========================================
+   FUTURE ROADMAP
+========================================= */
+
+.pd-roadmap {
+  position: relative;
+  padding-left: 45px;
+}
+
+.pd-roadmap::before {
+  content: "";
+  position: absolute;
+  left: 15px;
+  top: 17px;
+  bottom: 25px;
+  width: 2px;
+  background: linear-gradient(
+    #9333ea,
+    #ea46ed,
+    #9333ea
+  );
+  background-size: 100% 200%;
+  animation: pdVerticalFlow 7s linear infinite;
+}
+
+.pd-roadmap-item {
+  position: relative;
+  margin-bottom: 13px;
+}
+
+.pd-roadmap-item:last-child {
+  margin-bottom: 0;
+}
+
+.pd-roadmap-dot {
+  position: absolute;
+  top: 18px;
+  left: -45px;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #281335;
+  border: 1px solid #a855f7;
+  color: #d8b4fe;
+  font-size: 15px;
+  transition: 0.3s ease;
+}
+
+.pd-roadmap-card {
+  padding: 17px 21px;
+  border: 1px solid var(--pd-border);
+  border-radius: 10px;
+  background: #21112c;
+  transition: 0.3s ease;
+}
+
+.pd-roadmap-card span {
+  color: #c084fc;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+}
+
+.pd-roadmap-card p {
+  color: var(--pd-muted);
+  font-size: 13px;
+  line-height: 1.8;
+  margin-top: 7px;
+}
+
+.pd-roadmap-item:hover .pd-roadmap-card {
+  border-color: #a855f7;
+  background: #271331;
+}
+
+.pd-roadmap-item:hover .pd-roadmap-dot {
+  background: #9333ea;
+  color: white;
+  box-shadow: 0 0 15px rgba(168, 85, 247, 0.35);
+}
+
+/* =========================================
+   LIVE PROJECT & GITHUB LINKS
+========================================= */
+
+.pd-project-links {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 23px;
+  padding: 28px;
+  margin-top: 10px;
+  border: 1px solid rgba(192, 132, 252, 0.25);
+  border-radius: 14px;
+  background: linear-gradient(
+    120deg,
+    #281335,
+    #190b22
+  );
+}
+
+.pd-project-links h2 {
+  width: fit-content;
+  font-size: 25px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.pd-project-links p {
+  color: var(--pd-muted);
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.pd-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.pd-live-button,
+.pd-github-button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 13px 19px;
+  border-radius: 9px;
+  color: white;
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+  overflow: hidden;
+  transition: 0.35s ease;
+}
+
+.pd-live-button {
+  background: linear-gradient(
+    110deg,
+    #9333ea,
+    #c026d3
+  );
+  border: 1px solid transparent;
+}
+
+.pd-github-button {
+  background: rgba(168, 85, 247, 0.08);
+  border: 1px solid rgba(192, 132, 252, 0.35);
+}
+
+.pd-live-button::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    110deg,
+    transparent 30%,
+    rgba(255, 255, 255, 0.22),
+    transparent 70%
+  );
+  transform: translateX(-120%);
+  animation: pdButtonShine 7s infinite;
+}
+
+.pd-live-button:hover,
+.pd-github-button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 5px 20px rgba(168, 85, 247, 0.25);
+}
+
+.pd-github-button:hover {
+  border-color: #c084fc;
+}
+
+.pd-actions svg {
+  transition: transform 0.3s ease;
+}
+
+.pd-actions a:hover svg:last-child {
+  transform: translate(3px, -3px);
+}
+
+/* =========================================
+   EXPLORE MORE PROJECTS
+========================================= */
+
+.pd-more-projects {
+  margin-top: 65px;
+  margin-bottom: 40px;
+}
+
+.pd-more-heading {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.pd-section-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: #c084fc;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 2.5px;
+}
+
+.pd-section-label svg {
+  font-size: 16px;
+  animation: pdIconFloat 5s ease-in-out infinite;
+}
+
+.pd-more-heading h2 {
+  font-size: clamp(25px, 4vw, 35px);
+  font-weight: 700;
+  margin: 13px 0 10px;
+}
+
+.pd-more-heading p {
+  color: var(--pd-muted);
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.pd-heading-line {
+  width: 70px;
+  height: 3px;
+  margin: 17px auto 0;
+  border-radius: 10px;
+  background: linear-gradient(
+    90deg,
+    #9333ea,
+    #f0abfc,
+    #9333ea
+  );
+  background-size: 200% 100%;
+  animation: pdGradientFlow 6s linear infinite;
+}
+
+.pd-other-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.pd-other-grid > div {
+  min-width: 0;
+}
+
+.pd-other-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: #1d0e27;
+  border: 1px solid var(--pd-border);
+  border-radius: 13px;
+  text-decoration: none;
+  overflow: hidden;
+  transition: 0.35s ease;
+}
+
+.pd-other-card:hover {
+  transform: translateY(-5px);
+  border-color: #a855f7;
+  box-shadow: 0 8px 25px rgba(168, 85, 247, 0.15);
+}
+
+.pd-other-image {
+  position: relative;
+  height: 175px;
+  overflow: hidden;
+  background: #190c22;
+}
+
+.pd-other-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.7s ease;
+}
+
+.pd-other-card:hover .pd-other-image img {
+  transform: scale(1.06);
+}
+
+.pd-other-type {
+  position: absolute;
+  top: 11px;
+  left: 11px;
+  padding: 6px 10px;
+  border-radius: 6px;
+  background: rgba(16, 5, 21, 0.92);
+  border: 1px solid rgba(192, 132, 252, 0.25);
+  color: #e9d5ff;
+  font-size: 9px;
+  font-weight: 500;
+}
+
+.pd-other-content {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 19px;
+}
+
+.pd-other-content h3 {
+  color: #f2e7fa;
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 7px;
+  transition: color 0.3s ease;
+}
+
+.pd-other-card:hover h3 {
+  color: #e879f9;
+}
+
+.pd-other-content p {
+  color: var(--pd-muted);
+  font-size: 12px;
+  line-height: 1.7;
+  margin-bottom: 17px;
+}
+
+.pd-other-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-top: 14px;
+  margin-top: auto;
+  border-top: 1px solid var(--pd-border);
+}
+
+.pd-other-bottom span {
+  color: #c084fc;
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.pd-other-arrow {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: rgba(168, 85, 247, 0.12);
+  color: #c084fc;
+  font-size: 17px;
+  transition: 0.3s ease;
+}
+
+.pd-other-card:hover .pd-other-arrow {
+  background: #9333ea;
+  color: white;
+  transform: rotate(-8deg);
+}
+
+/* =========================================
+   FOOTER & NOT FOUND
+========================================= */
+
+.pd-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 15px;
+  padding: 23px 0 5px;
+  border-top: 1px solid var(--pd-border);
+}
+
+.pd-footer p {
+  color: #a38ab3;
+  font-size: 11px;
+}
+
+.pd-not-found {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+}
+
+/* =========================================
+   CONTINUOUS ANIMATIONS
+========================================= */
+
+@keyframes pdGradientFlow {
+  from {
+    background-position: 0% 50%;
+  }
+
+  to {
+    background-position: 300% 50%;
+  }
+}
+
+@keyframes pdIconFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes pdGlowMove {
+  from {
+    transform: translate(0, 0);
+  }
+
+  to {
+    transform: translate(60px, 80px);
+  }
+}
+
+@keyframes pdParticleFloat {
+  0%, 100% {
+    opacity: 0.15;
+    transform: translateY(0);
+  }
+
+  50% {
+    opacity: 0.65;
+    transform: translateY(-15px);
+  }
+}
+
+@keyframes pdVerticalFlow {
+  from {
+    background-position: 0 0;
+  }
+
+  to {
+    background-position: 0 200%;
+  }
+}
+
+@keyframes pdButtonShine {
+  0%, 65% {
+    transform: translateX(-120%);
+  }
+
+  85%, 100% {
+    transform: translateX(120%);
+  }
+}
+
+/* =========================================
+   TABLET RESPONSIVE
+========================================= */
+
+@media (max-width: 900px) {
+  .pd-section {
+    margin-bottom: 38px;
+  }
+
+  .pd-overview-meta {
+    gap: 12px;
+  }
+
+  .pd-section-decoration {
+    display: none;
+  }
+
+  .pd-other-grid {
+    gap: 13px;
+  }
+
+  .pd-other-image {
+    height: 145px;
+  }
+
+  .pd-other-content {
+    padding: 15px;
+  }
+
+  .pd-project-links {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+/* =========================================
+   MOBILE RESPONSIVE
+========================================= */
+
+@media (max-width: 600px) {
+  .project-details-page {
+    padding-top: 23px;
+  }
+
+  .pd-container {
+    width: 92%;
+  }
+
+  .pd-topbar {
+    margin-bottom: 22px;
+  }
+
+  .pd-back-button {
+    font-size: 11px;
+  }
+
+  .pd-project-count {
+    font-size: 9px;
+    letter-spacing: 1px;
+  }
+
+  .pd-tags {
+    gap: 6px;
+    margin-bottom: 15px;
+  }
+
+  .pd-tags span {
+    padding: 6px 9px;
+    font-size: 9px;
+  }
+
+  .pd-tags svg {
+    font-size: 12px;
+  }
+
+  .pd-hero h1 {
+    font-size: 33px;
+  }
+
+  .pd-tagline {
+    font-size: 12px;
+  }
+
+  .pd-showcase {
+    padding: 4px;
+    border-radius: 11px;
+  }
+
+  .pd-main-image {
+    border-radius: 7px;
+  }
+
+  .pd-image-link {
+    bottom: 10px;
+    left: 10px;
+    padding: 6px 9px;
+    font-size: 9px;
+  }
+
+  .pd-stats {
+    gap: 8px;
+    margin: 15px 0 32px;
+  }
+
+  .pd-stat-card {
+    padding: 16px 6px;
+  }
+
+  .pd-stat-icon {
+    font-size: 20px;
+  }
+
+  .pd-stat-card h3 {
+    font-size: 22px;
+  }
+
+  .pd-stat-card p {
+    font-size: 10px;
+  }
+
+  .pd-section {
+    margin-bottom: 33px;
+  }
+
+  .pd-section-heading {
+    gap: 11px;
+    margin-bottom: 17px;
+  }
+
+  .pd-section-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 9px;
+    font-size: 19px;
+  }
+
+  .pd-section-heading-text {
+    flex: 1;
+    min-width: 0;
+    max-width: none;
+  }
+
+  .pd-section-number {
+    font-size: 8px;
+    letter-spacing: 1.5px;
+  }
+
+  .pd-section-heading h2 {
+    font-size: 20px;
+  }
+
+  .pd-section-heading p {
+    font-size: 11px;
+  }
+
+  .pd-overview-card {
+    padding: 19px;
+  }
+
+  .pd-overview-content h3 {
+    font-size: 16px;
+  }
+
+  .pd-overview-content p {
+    font-size: 13px;
+  }
+
+  .pd-overview-meta {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .pd-meta-item > svg {
+    font-size: 21px;
+  }
+
+  .pd-objective-grid,
+  .pd-feature-grid,
+  .pd-role-grid,
+  .pd-challenge-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .pd-objective-card,
+  .pd-feature-card,
+  .pd-role-card,
+  .pd-challenge-card {
+    padding: 18px;
+  }
+
+  .pd-feature-card h3 {
+    font-size: 14px;
+  }
+
+  .pd-feature-card p {
+    font-size: 12px;
+  }
+
+  .pd-tech-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 9px;
+  }
+
+  .pd-tech-card {
+    min-height: 100px;
+    padding: 14px 6px;
+  }
+
+  .pd-tech-icon {
+    font-size: 29px;
+  }
+
+  .pd-tech-card span {
+    font-size: 10px;
+  }
+
+  .pd-roadmap {
+    padding-left: 36px;
+  }
+
+  .pd-roadmap::before {
+    left: 12px;
+  }
+
+  .pd-roadmap-dot {
+    left: -36px;
+    width: 26px;
+    height: 26px;
+    font-size: 12px;
+  }
+
+  .pd-roadmap-card {
+    padding: 15px;
+  }
+
+  .pd-roadmap-card span {
+    font-size: 9px;
+  }
+
+  .pd-project-links {
+    padding: 20px;
+    gap: 17px;
+  }
+
+  .pd-project-links h2 {
+    font-size: 21px;
+  }
+
+  .pd-actions {
+    width: 100%;
+    gap: 8px;
+  }
+
+  .pd-actions a {
+    flex: 1;
+    padding: 12px 9px;
+    font-size: 11px;
+  }
+
+  .pd-more-projects {
+    margin-top: 45px;
+  }
+
+  .pd-other-grid {
+    grid-template-columns: 1fr;
+    gap: 17px;
+  }
+
+  .pd-other-image {
+    height: 190px;
+  }
+
+  .pd-footer {
+    justify-content: center;
+    text-align: center;
+  }
+
+  .pd-footer p {
+    width: 100%;
+  }
+}
+
+/* =========================================
+   ACCESSIBILITY & REDUCED MOTION
+========================================= */
+
+.project-details-page a:focus-visible,
+.project-details-page button:focus-visible {
+  outline: 2px solid #d8b4fe;
+  outline-offset: -3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-details-page *,
+  .project-details-page *::before,
+  .project-details-page *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
