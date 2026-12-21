@@ -1,0 +1,842 @@
+/* ==============================
+   Education Main Layout
+================================ */
+
+.edu-showcase {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  align-items: center;
+  gap: 65px;
+  padding: 20px 25px;
+}
+
+.edu-left {
+  position: relative;
+  min-width: 0;
+}
+
+/* ==============================
+   Academic Session
+================================ */
+
+.edu-session {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 8px 15px;
+  margin-bottom: 20px;
+
+  font-size: 13px;
+  letter-spacing: 1px;
+  color: #d8b4fe;
+
+  background: rgba(168, 85, 247, 0.08);
+  border: 1px solid rgba(192, 132, 252, 0.25);
+  border-radius: 8px;
+
+  transition: all 0.4s ease;
+}
+
+.edu-session:hover {
+  border-color: #c084fc;
+  box-shadow: 0 0 20px rgba(168, 85, 247, 0.15);
+}
+
+/* ==============================
+   Degree Information
+================================ */
+
+.edu-degree-content h2 {
+  font-size: clamp(25px, 3vw, 38px);
+  font-weight: 700;
+  line-height: 1.3;
+  color: #f5edff;
+}
+
+.edu-degree-content h3 {
+  font-size: clamp(16px, 2vw, 21px);
+  font-weight: 500;
+  margin-top: 8px;
+
+  background: linear-gradient(
+    90deg,
+    #c084fc,
+    #e879f9
+  );
+
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+.edu-university-name {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 18px;
+
+  font-size: 16px;
+  font-weight: 500;
+  color: #ded2e9;
+}
+
+.edu-university-name svg {
+  color: #c084fc;
+}
+
+.edu-location {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 9px;
+
+  font-size: 13px;
+  color: #a99bb8;
+}
+
+.edu-location svg {
+  color: #a855f7;
+}
+
+.edu-description {
+  margin-top: 20px;
+  margin-bottom: 30px;
+
+  font-size: 14px;
+  line-height: 1.9;
+  color: #c4b8cf;
+}
+
+/* ==============================
+   Academic Timeline
+================================ */
+
+.edu-timeline {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.edu-timeline-line {
+  position: absolute;
+  top: 20px;
+  bottom: 30px;
+  left: 19px;
+  width: 2px;
+
+  background: linear-gradient(
+    to bottom,
+    #e879f9,
+    #9333ea,
+    rgba(147, 51, 234, 0.15)
+  );
+
+  transform-origin: top;
+
+  box-shadow: 0 0 12px rgba(192, 132, 252, 0.3);
+}
+
+.edu-timeline-item {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 17px;
+}
+
+/* Timeline Icons */
+
+.edu-timeline-icon {
+  position: relative;
+  z-index: 2;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+
+  font-size: 17px;
+  color: #e9d5ff;
+
+  background: linear-gradient(
+    145deg,
+    #482060,
+    #21102e
+  );
+
+  border: 1px solid rgba(192, 132, 252, 0.5);
+  border-radius: 12px;
+
+  box-shadow: 0 0 15px rgba(168, 85, 247, 0.15);
+
+  transition:
+    transform 0.4s ease,
+    box-shadow 0.4s ease;
+}
+
+.edu-timeline-item:hover .edu-timeline-icon {
+  transform: scale(1.12) rotate(-5deg);
+  box-shadow: 0 0 25px rgba(168, 85, 247, 0.4);
+}
+
+/* ==============================
+   Timeline Glass Cards
+================================ */
+
+.edu-timeline-card {
+  position: relative;
+  overflow: hidden;
+  flex: 1;
+  min-width: 0;
+
+  padding: 16px 20px;
+
+  background: linear-gradient(
+    135deg,
+    rgba(168, 85, 247, 0.065),
+    rgba(255, 255, 255, 0.018)
+  );
+
+  border: 1px solid rgba(192, 132, 252, 0.18);
+  border-radius: 14px;
+
+  transition:
+    transform 0.4s ease,
+    border-color 0.4s ease,
+    box-shadow 0.4s ease,
+    background 0.4s ease;
+}
+
+.edu-timeline-card:hover {
+  transform: translateX(5px);
+
+  border-color: rgba(192, 132, 252, 0.6);
+
+  background: linear-gradient(
+    135deg,
+    rgba(168, 85, 247, 0.12),
+    rgba(255, 255, 255, 0.025)
+  );
+
+  box-shadow: 0 8px 25px rgba(147, 51, 234, 0.13);
+}
+
+/* Animated Border Highlight */
+
+.edu-timeline-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 1px;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #c084fc,
+    #e879f9,
+    transparent
+  );
+
+  transition: width 0.5s ease;
+}
+
+.edu-timeline-card:hover::before {
+  width: 100%;
+}
+
+.edu-small-label {
+  font-size: 11px;
+  letter-spacing: 0.5px;
+  color: #b5a2c8;
+  margin-bottom: 7px;
+}
+
+/* ==============================
+   CGPA Counter
+================================ */
+
+.edu-cgpa {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 8px;
+
+  font-size: 34px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+
+  color: #e9b5ff;
+  text-shadow: 0 0 18px rgba(192, 132, 252, 0.2);
+}
+
+.edu-cgpa-total {
+  font-size: 13px;
+  font-weight: 400;
+  color: #a99ab9;
+}
+
+.edu-card-description {
+  font-size: 12px;
+  line-height: 1.6;
+  color: #a99ab9;
+  margin-top: 7px;
+}
+
+.edu-completed {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  font-size: 15px;
+  font-weight: 600;
+  color: #4ade80;
+}
+
+/* ==============================
+   Academic Focus
+================================ */
+
+.edu-focus-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: #e9d5ff;
+  margin-bottom: 14px;
+}
+
+.edu-course-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.edu-course-tag {
+  padding: 7px 10px;
+
+  font-size: 11px;
+  color: #cbbbd9;
+
+  background: rgba(168, 85, 247, 0.055);
+  border: 1px solid rgba(192, 132, 252, 0.18);
+  border-radius: 7px;
+
+  transition:
+    transform 0.3s ease,
+    border-color 0.3s ease,
+    background 0.3s ease,
+    color 0.3s ease;
+}
+
+.edu-course-tag:hover {
+  transform: translateY(-3px);
+  border-color: #c084fc;
+  color: #ffffff;
+  background: rgba(168, 85, 247, 0.15);
+}
+
+/* ==============================
+   Right Side Photo
+================================ */
+
+.edu-right {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 30px 20px;
+  min-width: 0;
+}
+
+.edu-photo-wrapper {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  max-width: 360px;
+
+  animation: eduPhotoFloat 7s ease-in-out infinite;
+}
+
+/* Photo Background Glow */
+
+.edu-photo-glow {
+  position: absolute;
+  inset: 20px;
+  z-index: -3;
+
+  background: linear-gradient(
+    145deg,
+    #9333ea,
+    #d946ef,
+    #6366f1
+  );
+
+  filter: blur(40px);
+  opacity: 0.2;
+
+  transition: opacity 0.5s ease;
+}
+
+.edu-photo-wrapper:hover .edu-photo-glow {
+  opacity: 0.45;
+}
+
+/* ==============================
+   Layered Photo Frames
+================================ */
+
+.edu-photo-layer {
+  position: absolute;
+  inset: 0;
+  border-radius: 20px;
+
+  transition: transform 0.6s ease;
+}
+
+.edu-layer-one {
+  z-index: -1;
+
+  background: linear-gradient(
+    145deg,
+    #30123e,
+    #1d0d29
+  );
+
+  border: 1px solid rgba(192, 132, 252, 0.45);
+
+  transform: rotate(-7deg);
+}
+
+.edu-layer-two {
+  z-index: -2;
+
+  background: linear-gradient(
+    145deg,
+    #421958,
+    #21102d
+  );
+
+  border: 1px solid rgba(232, 121, 249, 0.3);
+
+  transform: rotate(7deg);
+}
+
+.edu-photo-wrapper:hover .edu-layer-one {
+  transform: rotate(-12deg) translateX(-7px);
+}
+
+.edu-photo-wrapper:hover .edu-layer-two {
+  transform: rotate(12deg) translateX(7px);
+}
+
+/* ==============================
+   Main Photo Card
+================================ */
+
+.edu-photo-card {
+  position: relative;
+  padding: 10px;
+  border-radius: 20px;
+
+  background: linear-gradient(
+    145deg,
+    #281337,
+    #170c22
+  );
+
+  border: 1px solid rgba(192, 132, 252, 0.45);
+
+  box-shadow: 0 15px 45px rgba(0, 0, 0, 0.3);
+
+  transition:
+    transform 0.6s ease,
+    box-shadow 0.6s ease;
+}
+
+.edu-photo-wrapper:hover .edu-photo-card {
+  transform: translateY(-5px);
+  box-shadow: 0 20px 45px rgba(147, 51, 234, 0.2);
+}
+
+.edu-photo-container {
+  position: relative;
+  height: 390px;
+  overflow: hidden;
+  border-radius: 13px;
+  background: #21102d;
+}
+
+.edu-photo {
+  display: block;
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+  object-position: center;
+
+  transition: transform 0.7s ease;
+}
+
+.edu-photo-wrapper:hover .edu-photo {
+  transform: scale(1.055);
+}
+
+.edu-photo-overlay {
+  position: absolute;
+  inset: 0;
+
+  background: linear-gradient(
+    to top,
+    rgba(20, 5, 30, 0.65),
+    transparent 35%
+  );
+
+  pointer-events: none;
+}
+
+/* Continuous Light Reflection */
+
+.edu-photo-container::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+
+  background: linear-gradient(
+    115deg,
+    transparent 35%,
+    rgba(255, 255, 255, 0.12) 50%,
+    transparent 65%
+  );
+
+  transform: translateX(-130%);
+  animation: eduPhotoShine 9s ease-in-out infinite;
+
+  pointer-events: none;
+}
+
+/* Photo Year */
+
+.edu-photo-year {
+  position: absolute;
+  bottom: 15px;
+  left: 15px;
+
+  padding: 7px 12px;
+
+  font-size: 11px;
+  letter-spacing: 1px;
+  color: #f3e8ff;
+
+  background: rgba(26, 10, 40, 0.85);
+  border: 1px solid rgba(192, 132, 252, 0.4);
+  border-radius: 7px;
+}
+
+/* ==============================
+   Photo Footer
+================================ */
+
+.edu-photo-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 16px 7px 8px;
+}
+
+.edu-photo-footer h3 {
+  font-size: 16px;
+  font-weight: 600;
+  color: #f3e8ff;
+}
+
+.edu-photo-footer p {
+  font-size: 11px;
+  color: #b6a3c9;
+  margin-top: 5px;
+}
+
+.edu-footer-icon {
+  font-size: 26px;
+  color: #c084fc;
+  flex-shrink: 0;
+}
+
+/* ==============================
+   Floating Graduation Icon
+================================ */
+
+.edu-floating-icon {
+  position: absolute;
+  top: -25px;
+  right: -23px;
+  z-index: 3;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 60px;
+  height: 60px;
+
+  font-size: 27px;
+  color: #e9d5ff;
+
+  background: linear-gradient(
+    145deg,
+    #542578,
+    #271135
+  );
+
+  border: 1px solid rgba(192, 132, 252, 0.5);
+  border-radius: 16px;
+
+  box-shadow: 0 8px 25px rgba(147, 51, 234, 0.25);
+
+  animation: eduIconFloat 5s ease-in-out infinite;
+}
+
+/* Decorative Dot Pattern */
+
+.edu-dot-pattern {
+  position: absolute;
+  bottom: -25px;
+  left: -35px;
+  z-index: -3;
+
+  width: 95px;
+  height: 95px;
+
+  background-image: radial-gradient(
+    #c084fc 1.2px,
+    transparent 1.2px
+  );
+
+  background-size: 11px 11px;
+  opacity: 0.35;
+}
+
+.edu-photo-quote {
+  margin-top: 45px;
+
+  font-size: 13px;
+  letter-spacing: 4px;
+  text-align: center;
+  color: #b99bcf;
+}
+
+/* ==============================
+   Background Educational Icons
+================================ */
+
+.edu-background {
+  position: absolute;
+  inset: 0;
+  z-index: -4;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.edu-decoration {
+  position: absolute;
+  color: #c084fc;
+  opacity: 0.045;
+
+  animation: eduBackgroundFloat 16s ease-in-out infinite;
+}
+
+.edu-decoration-1 {
+  top: 5%;
+  left: 42%;
+  font-size: 100px;
+  animation-delay: -3s;
+}
+
+.edu-decoration-2 {
+  bottom: 5%;
+  left: 2%;
+  font-size: 80px;
+  animation-delay: -7s;
+}
+
+.edu-decoration-3 {
+  top: 40%;
+  left: 25%;
+  font-size: 65px;
+  animation-delay: -5s;
+}
+
+.edu-decoration-4 {
+  bottom: 10%;
+  right: 4%;
+  font-size: 85px;
+  animation-delay: -9s;
+}
+
+.edu-decoration-5 {
+  top: 5%;
+  right: 3%;
+  font-size: 75px;
+  animation-delay: -2s;
+}
+
+/* ==============================
+   Continuous Animations
+================================ */
+
+@keyframes eduPhotoFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes eduIconFloat {
+  0%, 100% {
+    transform: translateY(0) rotate(-5deg);
+  }
+
+  50% {
+    transform: translateY(-8px) rotate(5deg);
+  }
+}
+
+@keyframes eduPhotoShine {
+  0%, 20% {
+    transform: translateX(-130%);
+  }
+
+  65%, 100% {
+    transform: translateX(130%);
+  }
+}
+
+@keyframes eduBackgroundFloat {
+  0%, 100% {
+    transform: translateY(0) rotate(-8deg);
+  }
+
+  50% {
+    transform: translateY(-15px) rotate(5deg);
+  }
+}
+
+/* ==============================
+   Tablet Responsive
+================================ */
+
+@media (max-width: 1024px) {
+  .edu-showcase {
+    gap: 30px;
+    padding: 15px 10px;
+  }
+
+  .edu-photo-container {
+    height: 340px;
+  }
+
+  .edu-timeline-card {
+    padding: 14px;
+  }
+}
+
+/* ==============================
+   Mobile Responsive
+================================ */
+
+@media (max-width: 768px) {
+  .edu-showcase {
+    grid-template-columns: 1fr;
+    gap: 35px;
+    padding: 10px 0;
+  }
+
+  .edu-right {
+    padding: 30px 25px;
+  }
+
+  .edu-photo-wrapper {
+    max-width: 320px;
+  }
+
+  .edu-photo-container {
+    height: 360px;
+  }
+
+  .edu-degree-content h2 {
+    font-size: 28px;
+  }
+
+  .edu-photo-quote {
+    margin-top: 35px;
+  }
+}
+
+@media (max-width: 480px) {
+  .edu-timeline-item {
+    gap: 10px;
+  }
+
+  .edu-timeline-icon {
+    width: 34px;
+    height: 34px;
+    font-size: 15px;
+    border-radius: 9px;
+  }
+
+  .edu-timeline-line {
+    left: 16px;
+  }
+
+  .edu-timeline-card {
+    padding: 12px;
+  }
+
+  .edu-cgpa {
+    font-size: 29px;
+  }
+
+  .edu-completed {
+    font-size: 13px;
+  }
+
+  .edu-course-tag {
+    font-size: 10px;
+    padding: 6px 8px;
+  }
+
+  .edu-photo-container {
+    height: 300px;
+  }
+
+  .edu-floating-icon {
+    width: 48px;
+    height: 48px;
+    font-size: 22px;
+    right: -15px;
+  }
+
+  .edu-description {
+    font-size: 13px;
+  }
+}
+
+/* Reduced Motion Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+  .edu-showcase *,
+  .edu-showcase *::before,
+  .edu-showcase *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
