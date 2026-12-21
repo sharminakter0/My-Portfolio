@@ -29,7 +29,7 @@ const About = () => {
   return (
     <section
       id="about"
-      className="max-w-7xl mx-auto w-[92%]"
+      className="max-w-7xl mx-auto w-[92%] "
     >
       {/* Section Heading */}
       <Motion.div
