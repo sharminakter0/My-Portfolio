@@ -1,6 +1,7 @@
 import React from "react";
 import image from "../../assets/WhatsApp_Image_2025-08-08_at_1.46.06_PM-removebg-preview.png";
 import { motion as Motion } from "framer-motion";
+import { FaUserCircle } from "react-icons/fa";
 
 import {
   FaCode,
@@ -27,10 +28,7 @@ const fadeUp = {
 
 const About = () => {
   return (
-    <section
-      id="about"
-      className="max-w-7xl mx-auto w-[92%] "
-    >
+    <section id="about" className="max-w-7xl mx-auto w-[92%] ">
       {/* Section Heading */}
       <Motion.div
         variants={fadeUp}
@@ -40,9 +38,13 @@ const About = () => {
         viewport={{ once: true, amount: 0.2 }}
         className="text-center mb-13"
       >
-        <h1 className="text-4xl font-bold mb-3 bg-clip-text text-transparent bg-gradient-to-r from-[#b227c2] to-[#ea46ed]">
-          About Me
-        </h1>
+        <div className="flex items-center justify-center gap-2 text-fuchsia-400 mb-3">
+          <FaUserCircle />
+          <span className="text-sm tracking-widest uppercase">Who I Am</span>
+        </div>
+        <h2 className="text-4xl md:text-4xl font-bold mb-3 bg-clip-text text-transparent bg-gradient-to-r from-[#b227c2] to-[#ea46ed]">
+            About Me
+          </h2>
 
         <div className="w-25 h-1 rounded-full bg-gradient-to-r from-[#c037f2] to-[#cf2a8d] mx-auto mb-6" />
 
@@ -53,7 +55,6 @@ const About = () => {
 
       {/* Main Content */}
       <div className="grid grid-cols-1 lg:grid-cols-[1fr_0.85fr_1fr] items-center gap-8 lg:gap-6">
-
         {/* Left Card */}
         <Motion.div
           variants={fadeUp}
@@ -64,10 +65,7 @@ const About = () => {
           className="about-glass-card order-2 lg:order-1 h-full p-6 rounded-2xl"
         >
           {/* Background Icons */}
-          <div
-            className="about-card-icons"
-            aria-hidden="true"
-          >
+          <div className="about-card-icons" aria-hidden="true">
             <FaCode className="about-bg-icon icon-one" />
             <FaLaptopCode className="about-bg-icon icon-two" />
             <FaDatabase className="about-bg-icon icon-three" />
@@ -78,28 +76,23 @@ const About = () => {
             <span className="about-heading-icon">
               <FaLaptopCode />
             </span>
-
             My Journey & Passion
           </h3>
 
           {/* Card Description */}
           <p className="text-gray-300 text-sm leading-relaxed">
-            Hello! I'm Sharmin Akter, a passionate Full Stack
-            Developer and Computer Science and Engineering
-            student at the University of Global Village.
-            My programming journey began with a curiosity
-            about how websites work, which gradually grew
-            into a passion for building meaningful digital
-            experiences.
+            Hello! I'm Sharmin Akter, a passionate Full Stack Developer and
+            Computer Science and Engineering student at the University of Global
+            Village. My programming journey began with a curiosity about how
+            websites work, which gradually grew into a passion for building
+            meaningful digital experiences.
           </p>
 
           <p className="text-gray-300 text-sm leading-relaxed pt-4">
-            I enjoy developing responsive interfaces,
-            building REST APIs, working with databases,
-            and solving real-world problems. I believe in
-            writing clean, maintainable code and creating
-            applications that are both functional and
-            user-friendly.
+            I enjoy developing responsive interfaces, building REST APIs,
+            working with databases, and solving real-world problems. I believe
+            in writing clean, maintainable code and creating applications that
+            are both functional and user-friendly.
           </p>
         </Motion.div>
 
@@ -113,7 +106,6 @@ const About = () => {
           className="order-1 lg:order-2 flex justify-center items-center"
         >
           <div className="about-image-wrapper">
-
             <div className="about-image-glow" />
 
             <div className="about-image-ring" />
@@ -126,7 +118,6 @@ const About = () => {
                 className="about-profile-image"
               />
             </div>
-
           </div>
         </Motion.div>
 
@@ -140,10 +131,7 @@ const About = () => {
           className="about-glass-card order-3 h-full p-6 rounded-2xl flex flex-col"
         >
           {/* Background Icons */}
-          <div
-            className="about-card-icons"
-            aria-hidden="true"
-          >
+          <div className="about-card-icons" aria-hidden="true">
             <FaMountain className="about-bg-icon icon-one" />
             <FaBookOpen className="about-bg-icon icon-two" />
             <FaCompass className="about-bg-icon icon-three" />
@@ -154,30 +142,25 @@ const About = () => {
             <span className="about-heading-icon">
               <FaLightbulb />
             </span>
-
             Beyond the Code
           </h3>
 
           {/* Card Description */}
           <p className="text-gray-300 text-sm leading-relaxed">
-            I am a curious, creative, and dedicated person
-            who enjoys continuous learning, collaboration,
-            and exploring new ideas. I believe every challenge
-            is an opportunity to grow and improve.
+            I am a curious, creative, and dedicated person who enjoys continuous
+            learning, collaboration, and exploring new ideas. I believe every
+            challenge is an opportunity to grow and improve.
           </p>
 
           <p className="text-gray-300 text-sm leading-relaxed pt-4">
-            Outside programming, I enjoy hiking, discovering
-            new places, and finding inspiration in everyday
-            experiences. I also enjoy connecting with developer
-            communities and sharing knowledge with others.
-            My goal is to create technology that makes a
-            meaningful difference.
+            Outside programming, I enjoy hiking, discovering new places, and
+            finding inspiration in everyday experiences. I also enjoy connecting
+            with developer communities and sharing knowledge with others. My
+            goal is to create technology that makes a meaningful difference.
           </p>
 
           {/* Animated Buttons */}
           <div className="flex flex-wrap gap-3 pt-6 mt-auto">
-
             <Motion.a
               href="#contact"
               initial={{ opacity: 0, y: 20 }}
@@ -203,10 +186,8 @@ const About = () => {
             >
               View Projects
             </Motion.a>
-
           </div>
         </Motion.div>
-
       </div>
     </section>
   );

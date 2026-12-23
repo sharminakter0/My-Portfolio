@@ -220,8 +220,8 @@ const fadeUp = {
 
 const MySkills = () => {
   return (
-    <section id="my-skills" className="py-20 px-4">
-      <div className="mx-w-7xl w-[93%] mx-auto">
+    <section id="my-skills" className="py-20 ">
+      <div className="mx-w-7xl w-[92%] mx-auto">
         {/* Section Heading */}
         <Motion.div
           variants={fadeUp}
@@ -231,6 +231,12 @@ const MySkills = () => {
           viewport={{ once: true }}
           className="text-center mb-16"
         >
+          <div className="flex items-center justify-center gap-2 text-fuchsia-400 mb-3">
+            <FaCode />
+            <span className="text-sm tracking-widest uppercase">
+              Technical Expertise
+            </span>
+          </div>
           <h1 className="text-4xl font-bold mb-3 bg-clip-text text-transparent bg-gradient-to-r from-[#b227c2] to-[#ea46ed]">
             My Skills
           </h1>

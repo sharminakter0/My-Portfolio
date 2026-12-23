@@ -75,14 +75,14 @@ const Experience = () => {
         {/* Section Heading */}
         <div className="text-center mb-14">
 
-          <p className="text-purple-400 uppercase tracking-[4px] text-xs font-semibold mb-3">
+          <p className="text-fuchsia-400  uppercase tracking-[4px] text-xs font-semibold mb-3">
             Career Journey
           </p>
 
           <h2 className="text-3xl md:text-4xl font-bold">
             <span className="text-white">Work </span>
 
-            <span className="bg-gradient-to-r from-purple-400 via-pink-400 to-purple-500 bg-clip-text text-transparent">
+            <span className="bg-gradient-to-r from-[#b227c2] to-[#ea46ed] bg-clip-text text-transparent">
               Experience
             </span>
           </h2>

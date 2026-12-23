@@ -1,9 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
-import {
-  motion as Motion,
-  useInView,
-  useReducedMotion,
-} from "framer-motion";
+import { motion as Motion, useInView, useReducedMotion } from "framer-motion";
 
 import {
   FaUniversity,
@@ -16,6 +12,7 @@ import {
   FaLaptopCode,
   FaCheckCircle,
   FaAward,
+
 } from "react-icons/fa";
 
 import educationImage from "../../assets/education.jpeg";
@@ -66,10 +63,7 @@ const CGPACounter = () => {
     const animate = (time) => {
       if (startTime === undefined) startTime = time;
 
-      const progress = Math.min(
-        (time - startTime) / duration,
-        1
-      );
+      const progress = Math.min((time - startTime) / duration, 1);
 
       const eased = 1 - Math.pow(1 - progress, 3);
 
@@ -85,11 +79,7 @@ const CGPACounter = () => {
     return () => cancelAnimationFrame(frame);
   }, [isInView, reduceMotion]);
 
-  return (
-    <span ref={ref}>
-      {count.toFixed(2)}
-    </span>
-  );
+  return <span ref={ref}>{count.toFixed(2)}</span>;
 };
 
 const Education = () => {
@@ -98,7 +88,6 @@ const Education = () => {
   return (
     <section id="education" className="">
       <div className="mx-w-7xl md:w-[93%] w-[90%] mx-auto">
-
         {/* Section Heading */}
         <Motion.div
           variants={fadeUp}
@@ -108,6 +97,12 @@ const Education = () => {
           viewport={{ once: true }}
           className="text-center mb-8"
         >
+          <div className="flex items-center justify-center gap-2 text-fuchsia-400 mb-3">
+            <FaGraduationCap />
+            <span className="text-sm tracking-widest uppercase">
+              Academic Journey
+            </span>
+          </div>
           <h1 className="text-4xl font-bold mb-3 bg-clip-text text-transparent bg-gradient-to-r from-[#b227c2] to-[#ea46ed]">
             Education
           </h1>
@@ -121,7 +116,6 @@ const Education = () => {
 
         {/* Main Layout */}
         <div className="edu-showcase">
-
           {/* Background Icons */}
           <div className="edu-background" aria-hidden="true">
             <FaGraduationCap className="edu-decoration edu-decoration-1" />
@@ -133,7 +127,6 @@ const Education = () => {
 
           {/* Left Side */}
           <div className="edu-left">
-
             {/* Academic Session */}
             <Motion.div
               variants={fadeUp}
@@ -158,9 +151,7 @@ const Education = () => {
             >
               <h2>Bachelor of Science</h2>
 
-              <h3>
-                Computer Science & Engineering
-              </h3>
+              <h3>Computer Science & Engineering</h3>
 
               <div className="edu-university-name">
                 <FaUniversity />
@@ -182,18 +173,15 @@ const Education = () => {
               viewport={{ once: true }}
               className="edu-description"
             >
-              My academic journey in Computer Science and
-              Engineering has built a strong foundation in
-              programming, software development, database
-              management, and analytical problem-solving.
-              Completing my graduation marks an important
-              milestone in my journey as a Full Stack
-              Developer.
+              My academic journey in Computer Science and Engineering has built
+              a strong foundation in programming, software development, database
+              management, and analytical problem-solving. Completing my
+              graduation marks an important milestone in my journey as a Full
+              Stack Developer.
             </Motion.p>
 
             {/* Academic Timeline */}
             <div className="edu-timeline">
-
               {/* Animated Timeline Line */}
               <Motion.div
                 className="edu-timeline-line"
@@ -217,15 +205,11 @@ const Education = () => {
                 </div>
 
                 <div className="edu-timeline-card">
-                  <p className="edu-small-label">
-                    Academic Achievement
-                  </p>
+                  <p className="edu-small-label">Academic Achievement</p>
 
                   <div className="edu-cgpa">
                     <CGPACounter />
-                    <span className="edu-cgpa-total">
-                      / 4.00 CGPA
-                    </span>
+                    <span className="edu-cgpa-total">/ 4.00 CGPA</span>
                   </div>
 
                   <p className="edu-card-description">
@@ -248,9 +232,7 @@ const Education = () => {
                 </div>
 
                 <div className="edu-timeline-card">
-                  <p className="edu-small-label">
-                    Academic Milestone
-                  </p>
+                  <p className="edu-small-label">Academic Milestone</p>
 
                   <h4 className="edu-completed">
                     <FaCheckCircle />
@@ -277,23 +259,17 @@ const Education = () => {
                 </div>
 
                 <div className="edu-timeline-card">
-                  <h4 className="edu-focus-title">
-                    Academic Focus
-                  </h4>
+                  <h4 className="edu-focus-title">Academic Focus</h4>
 
                   <div className="edu-course-list">
                     {courses.map((course) => (
-                      <span
-                        key={course}
-                        className="edu-course-tag"
-                      >
+                      <span key={course} className="edu-course-tag">
                         {course}
                       </span>
                     ))}
                   </div>
                 </div>
               </Motion.div>
-
             </div>
           </div>
 
@@ -309,7 +285,6 @@ const Education = () => {
             className="edu-right"
           >
             <div className="edu-photo-wrapper">
-
               {/* Decorative Elements */}
               <div className="edu-photo-glow" />
               <div className="edu-photo-layer edu-layer-one" />
@@ -317,7 +292,6 @@ const Education = () => {
 
               {/* Main Photo Card */}
               <div className="edu-photo-card">
-
                 <div className="edu-photo-container">
                   <img
                     src={educationImage}
@@ -328,9 +302,7 @@ const Education = () => {
 
                   <div className="edu-photo-overlay" />
 
-                  <div className="edu-photo-year">
-                    Class of 2026
-                  </div>
+                  <div className="edu-photo-year">Class of 2026</div>
                 </div>
 
                 {/* Photo Footer */}
@@ -353,14 +325,10 @@ const Education = () => {
 
               {/* Decorative Dots */}
               <div className="edu-dot-pattern" />
-
             </div>
 
-            <p className="edu-photo-quote">
-              Learn. Build. Evolve.
-            </p>
+            <p className="edu-photo-quote">Learn. Build. Evolve.</p>
           </Motion.div>
-
         </div>
       </div>
     </section>
