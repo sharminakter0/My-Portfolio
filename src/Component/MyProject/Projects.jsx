@@ -80,7 +80,7 @@ const Projects = () => {
             Selected Work
           </p>
 
-          <h2 className="text-4xl md:text-4xl font-bold mb-3 bg-clip-text text-transparent bg-gradient-to-r from-[#b227c2] to-[#ea46ed]">
+          <h2 className="text-3xl md:text-4xl font-bold mb-3 bg-clip-text text-transparent bg-gradient-to-r from-[#b227c2] to-[#ea46ed]">
             My Projects
           </h2>
 
