@@ -12,6 +12,8 @@ import StarBackground from '../../Component/BackgroundStar/StarBackground';
 import SmoothScroll from '../../Component/Smoothscroll/SmoothScroll';
 import Experience from '../../Component/Experience/Experience';
 import Blog from '../../Component/Blogs/Blog';
+import DeveloperTerminal from '../../Component/DeveloperTerminal/DeveloperTerminal';
+import VideoResume from '../../Component/VideoResume/VideoResume';
 
 
 const Home = () => {
@@ -32,6 +34,8 @@ const Home = () => {
     <Experience/>
     <Projects></Projects>
     <Blog/>
+    <DeveloperTerminal/>
+    <VideoResume/>
 
     <Contact></Contact>
    <Footer></Footer>

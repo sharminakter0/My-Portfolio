@@ -28,7 +28,7 @@ const Blog = () => {
   }, [selectedBlog]);
 
   return (
-    <section id="blogs" className="relative py-20 overflow-hidden">
+    <section id="blogs" className="relative pb-19 pt-6 overflow-hidden">
       {/* Background Effect */}
       <div className="blog-glow blog-glow-one" />
       <div className="blog-glow blog-glow-two" />
