@@ -205,7 +205,7 @@ const VideoResume = () => {
                       </p>
 
                       <span className="text-purple-200 text-xs mt-2">
-                        1 minute 48 seconds
+                        1 minute 37 seconds
                       </span>
                     </div>
                   )}
@@ -221,7 +221,7 @@ const VideoResume = () => {
                 <div className="vr-player-footer">
                   <span className="flex items-center gap-2">
                     <FiClock className="text-purple-400" />
-                    1 min 48 sec
+                    1 min 37 sec
                   </span>
 
                   <span className="flex items-center gap-2">

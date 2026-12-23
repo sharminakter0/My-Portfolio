@@ -50,9 +50,9 @@ const Contact = () => {
   return (
     <section
       id="contact"
-      className="relative py-20 overflow-hidden"
+      className="relative pt-20 pb-16 overflow-hidden"
     >
-      <div className="w-[92%] mx-auto relative">
+      <div className="  mx-auto relative">
 
         {/* Section Header */}
 
@@ -61,7 +61,7 @@ const Contact = () => {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
-          className="text-center mb-12"
+          className="text-center mb-10"
         >
           <p className="text-purple-400 text-xs tracking-[4px] uppercase mb-4">
             ✦ Let's Connect ✦
@@ -117,7 +117,7 @@ const Contact = () => {
 
         {/* Contact Cards */}
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 max-w-[872px] mx-auto">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-10 max-w-7xl w-[92%] mx-auto">
 
           {contactItems.map((item, index) => {
             const Icon = item.icon;
@@ -146,7 +146,7 @@ const Contact = () => {
                 whileHover={
                   reduceMotion ? {} : { y: -6 }
                 }
-                className="group relative w-full max-w-[280px] mx-auto overflow-hidden rounded-xl border border-purple-500/20 bg-gradient-to-br from-[#21102c] to-[#14081d] px-4 py-5 text-center hover:border-purple-400/60 hover:shadow-lg hover:shadow-purple-900/20 transition-colors duration-300"
+                className="group relative w-full  overflow-hidden rounded-xl border border-purple-500/20 bg-gradient-to-br from-[#21102c] to-[#14081d] px-4 py-5 text-center hover:border-purple-400/60 hover:shadow-lg hover:shadow-purple-900/20 transition-colors duration-300"
               >
 
                 {/* Continuous Animated Top Line */}
