@@ -11,6 +11,7 @@ import Contact from '../../Component/Contact/Contact';
 import StarBackground from '../../Component/BackgroundStar/StarBackground';
 import SmoothScroll from '../../Component/Smoothscroll/SmoothScroll';
 import Experience from '../../Component/Experience/Experience';
+import Blog from '../../Component/Blogs/Blog';
 
 
 const Home = () => {
@@ -30,6 +31,7 @@ const Home = () => {
 
     <Experience/>
     <Projects></Projects>
+    <Blog/>
 
     <Contact></Contact>
    <Footer></Footer>
